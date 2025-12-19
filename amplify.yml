@@ -1,0 +1,27 @@
+version: 1
+# Amplifyのビルド仕様のバージョン。現在は "1" を指定。
+
+frontend:
+ phases:
+   preBuild:
+     commands:
+       - npm ci
+       # ①ビルド前に依存関係をインストールするコマンド
+       # "npm ci" は package-lock.json に基づいてクリーンインストールす
+
+   build:
+     commands:
+       - npm run build
+       # ②実際のビルド処理時のコマンド React/Viteの場合は dist/ ディレクトリに成果物が生成される。
+
+ artifacts:
+   baseDirectory: dist
+   # ③ビルド成果物のルートディレクトリ。Viteは "dist" が標準。
+   files:
+     - '**/*'
+     # ④公開対象ファイルのパターン。ここでは dist 配下のすべてのファイルを対象にしている。
+
+ cache:
+   paths:
+     - node_modules/**/*
+     # ⑤キャッシュ対象。依存パッケージをキャッシュすることで次回以降のビルドを高速化。
